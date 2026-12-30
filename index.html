@@ -32,7 +32,7 @@ h1 .en{font-size:.85rem;letter-spacing:.18em;color:var(--muted);margin-left:12px
 .rank .sub{font-size:.85rem;color:var(--muted)}
 .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;margin-top:20px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
-.panel{background:var(--surface);border:1px solid var(--outline);border-radius:var(--radius-l);
+.panel{min-width:0;background:var(--surface);border:1px solid var(--outline);border-radius:var(--radius-l);
   box-shadow:var(--shadow);padding:20px}
 .panel h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:1.2rem;margin:0 0 4px;letter-spacing:.06em}
 .panel .note{color:var(--muted);font-size:.9rem;margin:0 0 14px}
@@ -43,7 +43,7 @@ h1 .en{font-size:.85rem;letter-spacing:.18em;color:var(--muted);margin-left:12px
 svg.wall{width:100%;height:auto;display:block}
 .readout{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
 @media(max-width:520px){.readout{grid-template-columns:1fr}}
-.stat{border:1px solid var(--outline);border-radius:var(--radius-m);padding:10px 14px;background:var(--surface)}
+.stat{min-width:0;border:1px solid var(--outline);border-radius:var(--radius-m);padding:10px 14px;background:var(--surface)}
 .stat .k{font-size:.82rem;color:var(--muted)}
 .stat .v{font-size:1.5rem;font-weight:700;line-height:1.3}
 .stat .v small{font-size:.85rem;font-weight:400;color:var(--muted)}
@@ -53,11 +53,11 @@ svg.wall{width:100%;height:auto;display:block}
 .verdict.warn{background:#fbeee4;border-color:#e3b48f}
 .layer{border:1px solid var(--outline);border-radius:var(--radius-m);padding:10px 12px;margin-bottom:10px;background:var(--surface)}
 .layer .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.layer .pos{font-size:.8rem;color:var(--muted);min-width:5.5em}
+.layer .pos{font-size:.8rem;color:var(--muted);flex:none}
 select,input[type=number]{font-size:16px;min-height:48px;border:1px solid var(--outline);
   border-radius:var(--radius-s);background:#fff;color:var(--ink);padding:6px 10px}
-select{flex:1;min-width:10em}
-input[type=range]{flex:1;min-height:48px;accent-color:var(--warm);min-width:8em}
+select{flex:1;min-width:0}
+input[type=range]{flex:1;min-height:48px;accent-color:var(--warm);min-width:0}
 .thick{font-weight:700;min-width:4.2em;text-align:right}
 button{font-size:16px;min-height:48px;min-width:48px;border-radius:var(--radius-s);
   border:1px solid var(--outline);background:var(--surface);color:var(--ink);
@@ -68,10 +68,10 @@ button.primary{background:var(--warm);border-color:var(--warm);color:var(--warm-
 button.primary:hover{background:#9c3d0c}
 button.small{min-height:48px;padding:6px 12px;font-size:.92rem}
 :focus-visible{outline:3px solid var(--cold);outline-offset:2px}
-.cond{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.cond{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0}
 .cond label{font-size:.88rem;color:var(--muted);display:block}
 .cond input{width:100%}
-.orders{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:14px}
+.orders{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:12px;margin-top:14px}
 .order{border:1px solid var(--outline);border-radius:var(--radius-m);padding:14px;background:var(--surface)}
 .order.done{border-color:#b9c9a4;background:#f4f7ec}
 .order h3{margin:0 0 4px;font-size:1.02rem;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
